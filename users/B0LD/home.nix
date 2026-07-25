@@ -6,7 +6,6 @@
 		./modules/drives.nix
 		./modules/desktop_ui.nix
 		./modules/shell.nix
-		./modules/vesktop.nix
 		./modules/apps.nix
 	];
 

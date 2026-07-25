@@ -15,30 +15,21 @@
 			defaultKeymap = "viins";
 
 			shellAliases = {
-
-				nix = "/etc/configuration.nix";
-
 				update = "sudo nix flake update --flake path:/etc/nixos";
 				rebuild = "sudo nixos-rebuild switch --flake /etc/nixos/#Kaguya";
-
 			};
 
 			history = {
-
 				size = 100000;
 				path = "${config.home.homeDirectory}/.zsh_history";
 				ignoreAllDups = true;
-
 			};
 
 			initContent = ''
-
 				fastfetch
 				stty erase '^?'
 				bindkey -v "$(printf '\x7f')" backward-delete-char
-
 				'';
-
 		};
 
 		fastfetch = {
@@ -46,15 +37,11 @@
 			enable = true;
 
 			settings = {
-
 				logo = {
-
 					source = "nixos_medium";
-
 				};
 
 				modules = [ "break"
-
 				{
 					type = "cpu";
 					key = "╭─";
@@ -115,9 +102,7 @@
 
 				"break"
 
-				{
-					type = "title";
-					key = "╭─";
+				{ type = "title"; key = "╭─";
 					format = "{1}@{2}";
 					keyColor = "#B0B0B0";
 				}

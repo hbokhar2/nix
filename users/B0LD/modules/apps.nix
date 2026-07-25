@@ -1,4 +1,4 @@
-{pkgs, pkgs-godot44, ...}: {
+{pkgs, ...}: {
 
 	home.packages = with pkgs; [
 		prismlauncher
@@ -15,6 +15,7 @@
 		tradingview
 		hyprshot
 		quickshell
+		vesktop
 	];
 
 }

@@ -1,14 +1,11 @@
-{ config, pkgs, ... }: {
+{config, pkgs, ...}: {
 
 	services = {
 		xserver.enable = true;
 
-		displayManager.ly = {
+		displayManager.sddm = {
 			enable = true;
-			settings = {
-				animation = "matrix";
-				hide_borders = true;
-			};
+			wayland.enable = true;
 		};
 
 		gvfs.enable = true;
@@ -30,13 +27,5 @@
 		pkgs.jetbrains-mono
 		pkgs.nerd-fonts.jetbrains-mono
 	];
-
-	catppuccin = {
-		enable = true;
-		accent = "lavender";
-
-		gtk.icon.enable = true;
-		grub.enable = true;
-	};
 
 }

@@ -48,4 +48,5 @@
 		extraGroups = [ "wheel" "networkmanager" ];
 		packages = [ ];
 	};
+
 }

@@ -1,6 +1,6 @@
-{ ...}: {
+{pkgs, ...}: {
 
-	environment.systemPacckages = with 
+	environment.systemPackages = with pkgs; [
 		wget
 		curl
 		file
@@ -12,22 +12,21 @@
 		zip
 		dosfstools
 		btop
-		neovim
-		tmux
 		gitFull
 		openssh
-		bat
+		tmux
+		neovim
 		clang
+		gcc
+		gdb
 		clang-tools
 		cmake
 		cmake-language-server
-		jdk21
 		gnumake
 		python315
-		scons
 		pyright
 		lua-language-server
-		gdb
+		jdk21
 	];
 
 }
