@@ -35,6 +35,8 @@
 			# alsa.enable = true;
 			# jack.enable = true;
 		};
+
+		resolved.enable = true;
 	};
 
 	environment.systemPackages = with pkgs; [
