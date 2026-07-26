@@ -14,6 +14,9 @@
 
 		supportedFilesystems = [ "ntfs" ];
 		kernelPackages = pkgs.linuxPackages_latest;
+		kernelParams = [
+			"video=DP-4:5120x1440@240"
+		];
 	};
 
 	networking = {

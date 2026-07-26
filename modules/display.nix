@@ -3,9 +3,15 @@
 	services = {
 		xserver.enable = true;
 
-		displayManager.sddm = {
+		greetd = {
 			enable = true;
-			wayland.enable = true;
+
+			settings = {
+				default_session = {
+					command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd start-hyprland";
+					user = "B0LD";
+				};
+			};
 		};
 
 		gvfs.enable = true;
