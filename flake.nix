@@ -9,17 +9,13 @@
 			url = "github:nix-community/home-manager";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
-
-		catppuccin.url = "github:catppuccin/nix";
 	};
 
-	outputs = { self, nixpkgs, home-manager, catppuccin, ... }: {
+	outputs = { self, nixpkgs, home-manager, ... }: {
 		nixosConfigurations."Kaguya" = nixpkgs.lib.nixosSystem {
 			system = "x86_64-linux";
 			modules = [
 				./configuration.nix
-
-				catppuccin.nixosModules.catppuccin
 
 				home-manager.nixosModules.home-manager
 				{
@@ -30,7 +26,6 @@
 					home-manager.users.B0LD =  {
 						imports = [
 							./users/B0LD/home.nix
-							catppuccin.homeModules.catppuccin
 						];
 					};
 				}

@@ -10,12 +10,20 @@
 		keepassxc
 		pywal16
 		pavucontrol
-		brave
 		protonup-qt
 		tradingview
 		hyprshot
 		quickshell
 		vesktop
+		firefox
+		selectdefaultapplication
+		nautilus
+		libreoffice
+		blender
+		cider-2
+		vlc
+		hyprpicker
+		imv
 	];
 
 }

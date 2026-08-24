@@ -1,5 +1,4 @@
 {pkgs, ...}: {
-
 	environment.systemPackages = with pkgs; [
 		wget
 		curl
@@ -27,6 +26,6 @@
 		pyright
 		lua-language-server
 		jdk21
+		psmisc
 	];
-
 }

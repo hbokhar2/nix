@@ -29,14 +29,34 @@
 	programs.zsh.enable = true;
 
 	services = {
-		printing.enable = true;
+		printing = {
+			enable = true;
+			browsed.enable = true;
+			drivers = with pkgs; [
+				epson-escpr2
+				epson-escpr
+				gutenprint
+				gutenprintBin
+			];
+		};
+
+		avahi = {
+			enable = true;
+			nssmdns4 = true;
+			openFirewall = true;
+			publish = {
+				enable = true;
+				userServices = true;
+			};
+		};
+
 		udisks2.enable = true;
 
 		pipewire = {
 			enable = true;
 			pulse.enable = true;
-			# alsa.enable = true;
-			# jack.enable = true;
+			alsa.enable = true;
+			jack.enable = true;
 		};
 
 		resolved.enable = true;

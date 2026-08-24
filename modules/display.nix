@@ -3,15 +3,9 @@
 	services = {
 		xserver.enable = true;
 
-		greetd = {
+		displayManager.sddm = {
 			enable = true;
-
-			settings = {
-				default_session = {
-					command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd start-hyprland";
-					user = "B0LD";
-				};
-			};
+			wayland.enable = true;
 		};
 
 		gvfs.enable = true;
@@ -22,16 +16,14 @@
 		hyprland = {
 			enable = true;
 			xwayland.enable = true;
-		};
-
-		thunar = {
-			enable = true;
+			withUWSM = true;
 		};
 	};
 
 	fonts.packages = [
 		pkgs.jetbrains-mono
 		pkgs.nerd-fonts.jetbrains-mono
+		pkgs.times-newer-roman
 	];
 
 }
