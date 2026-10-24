@@ -1,14 +1,12 @@
 {pkgs, ...}: {
-
 	home.packages = with pkgs; [
 		prismlauncher
 		gamescope
 		obs-studio
 		gimp
 		fastfetch
-		font-manager
 		keepassxc
-		pywal16
+		wallust
 		pavucontrol
 		protonup-qt
 		tradingview
@@ -23,7 +21,7 @@
 		cider-2
 		vlc
 		hyprpicker
+		brave
 		imv
 	];
-
 }

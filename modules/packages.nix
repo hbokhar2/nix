@@ -27,5 +27,8 @@
 		lua-language-server
 		jdk21
 		psmisc
+		tree-sitter
+		nasm
+		asm-lsp
 	];
 }

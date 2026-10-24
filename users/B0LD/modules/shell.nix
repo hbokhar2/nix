@@ -15,6 +15,8 @@
 			shellAliases = {
 				update = "sudo nix flake update --flake path:/etc/nixos";
 				rebuild = "sudo nixos-rebuild switch --flake /etc/nixos/#Kaguya";
+
+				nixEdit = ''sudo -E nvim /etc/nixos -c "cd /etc/nixos"'';
 			};
 
 			history = {

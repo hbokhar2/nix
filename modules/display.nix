@@ -3,11 +3,6 @@
 	services = {
 		xserver.enable = true;
 
-		displayManager.sddm = {
-			enable = true;
-			wayland.enable = true;
-		};
-
 		gvfs.enable = true;
 		tumbler.enable = true;
 	};
