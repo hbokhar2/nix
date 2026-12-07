@@ -9,6 +9,7 @@
 			./modules/drives.nix
 			./modules/steam.nix
 			./modules/packages.nix
+			./modules/nix-ld.nix
 		];
 
 	nix.settings.experimental-features = [ "nix-command" "flakes" ];

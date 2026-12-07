@@ -9,22 +9,23 @@
 		./modules/apps.nix
 	];
 
-	home.stateVersion = "26.05"; 
+	home = {
+		stateVersion = "26.05";
 
-	home.username = "B0LD";
-	home.homeDirectory = "/home/B0LD";
+		username = "B0LD";
+		homeDirectory = "/home/B0LD";
 
-	home.file.".local/share/hypr/stubs".source = "${pkgs.hyprland}/share/hypr/stubs";
+		sessionVariables = {
+			XCURSOR_SIZE = "24";
+			HYPRCURSOR_SIZE = "24";
+			LIBVA_DRIVER_NAME = "nvidia";
+			__GLX_VENDOR_LIBRARY_NAME = "nvidia";
+			NVD_BACKEND = "direct";
+			QT_QPA_PLATFORM = "wayland";
+			QT_WAYLAND_FORCE_DPI = "physical";
+			ELECTRON_OZONE_PLATFORM_HINT = "wayland";
 
-	home.sessionVariables = {
-		XCURSOR_SIZE = "24";
-		HYPRCURSOR_SIZE = "24";
-		LIBVA_DRIVER_NAME = "nvidia";
-		__GLX_VENDOR_LIBRARY_NAME = "nvidia";
-		NVD_BACKEND = "direct";
-		QT_QPA_PLATFORM = "wayland";
-		QT_WAYLAND_FORCE_DPI = "physical";
-		ELECTRON_OZONE_PLATFORM_HINT = "wayland";
+			IBADAH = "/home/B0LD/Projects/Ibadah/Source";
+		};
 	};
-
 }

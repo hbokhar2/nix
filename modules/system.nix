@@ -1,4 +1,10 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, lib, ... }: {
+
+	console = {
+		earlySetup = lib.mkForce true;
+		font = lib.mkForce "${pkgs.terminus_font}/share/consolefonts/ter-u32n.psf.gz";
+		packages = with pkgs; [ terminus_font ];
+	};
 
 	boot = {
 		loader = {

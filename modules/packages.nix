@@ -1,5 +1,7 @@
-{pkgs, ...}: {
-	environment.systemPackages = with pkgs; [
+{pkgs, ...}: 
+{
+	environment.systemPackages = with pkgs; 
+	[
 		wget
 		curl
 		file
@@ -22,7 +24,7 @@
 		cmake
 		cmake-language-server
 		gnumake
-		python315
+		uv
 		pyright
 		lua-language-server
 		jdk21
@@ -30,5 +32,6 @@
 		tree-sitter
 		nasm
 		asm-lsp
+		appimage-run
 	];
 }
