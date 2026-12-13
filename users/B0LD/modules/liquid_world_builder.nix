@@ -14,12 +14,14 @@ let
 	};
 
 	ibadahDir = "/home/B0LD/Projects/Ibadah";
+	licenseDir = "/home/B0LD/.secure/Bold_Trader.lwblicense";
 
 	liquid-world-builder = pkgs.writeShellScriptBin "liquid-world-builder" ''
 	exec ${pkgs.bubblewrap}/bin/bwrap \
 		     --unshare-user \
 		     --uid 1000 \
 		     --gid 1000 \
+		     --ro-bind ${licenseDir} ${licenseDir} \
 		     --ro-bind /nix /nix \
 		     --ro-bind /etc /etc \
 		     --ro-bind /run/current-system /run/current-system \

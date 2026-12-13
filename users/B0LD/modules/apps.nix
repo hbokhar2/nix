@@ -30,6 +30,7 @@
 			brave
 			imv
 			unigine-heaven
+			thunderbird
 			bubblewrap
 		];
 }

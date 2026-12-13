@@ -1,4 +1,18 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, ... }: 
+let
+	astronaut = pkgs.sddm-astronaut.override {
+		embeddedTheme = "hyprland_kath";
+		themeConfig = {
+			Background = "${../images/cream-anime-robot-UW.png}";
+			FormPosition = "center";
+			BackgroundMode = "fill";
+			HourFormat = "HH:mm";
+			DateFormat = "dddd, MMMM d";
+			HeaderText = "Welcome";
+		};
+	};
+in
+{
 
 	console = {
 		earlySetup = true;
@@ -9,17 +23,43 @@
 	services = {
 		xserver.enable = true;
 
-		greetd = {
+		displayManager.sddm = {
 			enable = true;
-			settings.default_session = {
-				command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --asterisks --asterisks-char \"•\" --greeting \"Welcome B0LD\" --width 32 --container-padding 4 --cmd \"uwsm start hyprland.desktop\"";
-				user = "greeter";
-			};
+			package = pkgs.kdePackages.sddm;
+			wayland.enable = false;
+
+			theme = "sddm-astronaut-theme";
+			extraPackages = [ astronaut ] ++ (with pkgs.kdePackages; [
+					qtmultimedia
+					qtsvg
+					qtvirtualkeyboard
+			]);
+
+			setupScript = ''
+				${pkgs.xorg.xrandr}/bin/xrandr \
+				--output DP-3 --off \
+				--output DP-4 --auto --primary
+			'';
 		};
 
 		gvfs.enable = true;
 		tumbler.enable = true;
 	};
+	environment.systemPackages = [
+		(pkgs.sddm-astronaut.override {
+			 embeddedTheme = "hyprland_kath";
+			 themeConfig = {
+				 Background = "${../images/cream-anime-robot-UW.png}";
+				 FormPosition = "center";
+				 BackgroundMode = "fill";
+
+				 HourFormat = "HH:mm";
+				 DateFormat = "dddd, MMMM d";
+				 HeaderText = "Welcome";
+			 };
+		 })
+	];
+
 
 	programs = {
 		hyprland = {
@@ -44,4 +84,5 @@
 		times-newer-roman
 		cascadia-code
 	];
-			     }
+}
+
